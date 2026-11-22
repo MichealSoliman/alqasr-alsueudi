@@ -8,6 +8,10 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\.alqasr-alsueudi\.com$ [NC]
 RewriteRule ^ https://alqasr-alsueudi.com%{REQUEST_URI} [L,R=301]
 
+# 1.1 روابط قديمة لها ظهور في Search Console (تحويل مباشر بخطوة واحدة)
+RewriteRule ^blogs/furniture-moving-for-offices-and-companies/index\.html$ https://alqasr-alsueudi.com/moving-offices-in-jeddah/ [R=301,L,NC]
+RewriteRule ^blogs/furniture-moving-trucks-in-jeddah/?$ https://alqasr-alsueudi.com/dyna-furniture-moving-jeddah/ [R=301,L,NC]
+
 # 2. إزالة /index.html من نهاية الروابط وتحويلها للمسار النظيف
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^/]+/)*index\.html\ HTTP/
 RewriteRule ^((?:[^/]+/)*)index\.html$ https://alqasr-alsueudi.com/$1 [R=301,L,NC]
